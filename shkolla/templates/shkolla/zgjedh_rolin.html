@@ -21,6 +21,7 @@
         .data { position: absolute; top: 0; right: 0; width: 21.2%; height: 8.3%; background: linear-gradient(90deg, #08366d, #062b60); display: flex; justify-content: center; align-items: center; gap: .55vw; color: #fff; font-size: clamp(11px, 1.02vw, 18px); white-space: nowrap; pointer-events: none; }
         .data svg { width: 1.2em; height: 1.2em; }
         .telefon { display: none; }
+        .prind-hyrje { position:absolute; bottom:3.4%; left:50%; transform:translateX(-50%); padding:clamp(7px,1vw,16px) clamp(20px,3vw,48px); border:2px solid #f1c462; border-radius:24px; background:linear-gradient(135deg,#ffe198,#e8ad40); color:#062d57; font-weight:800; font-size:clamp(12px,1.1vw,20px); text-decoration:none; box-shadow:0 6px 18px #001b3b65; }
         @media (max-width: 760px) {
             html, body { height: auto; min-height: 100%; }
             body { overflow-x: hidden; overflow-y: auto; }
@@ -51,6 +52,7 @@
             <a class="karta drejtori" href="/drejtori/hyrje/" aria-label="Hyr si Drejtor"></a>
             <a class="karta mesimdhenesi" href="{% url 'login' %}?role=mesimdhenes" aria-label="Hyr si Mësimdhënës"></a>
             <a class="karta nxenesi" href="{% url 'login' %}?role=nxenes" aria-label="Hyr si Nxënës"></a>
+            <a class="prind-hyrje" href="/prindi/hyrje/">👪 Hyr si Prind →</a>
         </div>
         <div class="telefon">
             <div class="marka">🎓 SCHOOL <span>CONTROL</span></div>
@@ -60,6 +62,7 @@
                 <a class="karta-telefon" href="/drejtori/hyrje/"><span class="ikona" aria-hidden="true">♛</span><h2>Hyr si Drejtor</h2><p>Menaxhoni shkollën, klasat, mësimdhënësit, nxënësit, notat dhe statistikat.</p><span class="butoni">Hyr si Drejtor →</span></a>
                 <a class="karta-telefon" href="{% url 'login' %}?role=mesimdhenes"><span class="ikona" aria-hidden="true">👨‍🏫</span><h2>Hyr si Mësimdhënës</h2><p>Menaxhoni lëndët dhe angazhimet, regjistroni notat dhe mungesat.</p><span class="butoni">Hyr si Mësimdhënës →</span></a>
                 <a class="karta-telefon" href="{% url 'login' %}?role=nxenes"><span class="ikona" aria-hidden="true">🎓</span><h2>Hyr si Nxënës</h2><p>Shikoni notat, mesataren, mungesat dhe progresin tuaj.</p><span class="butoni">Hyr si Nxënës →</span></a>
+                <a class="karta-telefon" href="/prindi/hyrje/"><span class="ikona" aria-hidden="true">👪</span><h2>Hyr si Prind</h2><p>Shikoni përparimin e fëmijës dhe komunikoni me shkollën.</p><span class="butoni">Hyr si Prind →</span></a>
             </div>
         </div>
     </main>

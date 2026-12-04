@@ -9,7 +9,7 @@
     <title>School Control | Menaxhimi i Nxënësve</title>
 
     <link rel="stylesheet" href="{% static 'shkolla/css/dashboard.css' %}">
-    <script src="{% static 'shkolla/js/nxenesit.js' %}" defer></script>
+    <script src="{% static 'shkolla/js/nxenesit.js' %}?v=prind-1" defer></script>
 
     <style>
 
@@ -716,6 +716,7 @@
                     <div class="students-table-header">
 
                         <h2>Lista e Nxënësve</h2>
+                        <a href="/prindi/menaxhimi/" class="students-add-button" style="text-decoration:none;">Prindërit</a>
 
                         <button
                             type="button"
@@ -889,6 +890,20 @@
                 </div>
 
             </div>
+
+            <fieldset style="border:1px solid #e0cca0;border-radius:14px;padding:14px;margin:12px 0;min-width:0;">
+                <legend style="color:#103b69;font-weight:800;padding:0 8px;">Të dhënat e prindit</legend>
+                <p class="student-form-note">Llogaria krijohet automatikisht. Nëse prindi ka llogari, përdorni të njëjtin email dhe emër.</p>
+                <div class="student-form-grid">
+                    <div class="student-form-field"><label for="prindi-emri">Emri i prindit</label><input id="prindi-emri" name="prindi_emri" type="text" maxlength="150" required></div>
+                    <div class="student-form-field"><label for="prindi-mbiemri">Mbiemri i prindit</label><input id="prindi-mbiemri" name="prindi_mbiemri" type="text" maxlength="150" required></div>
+                    <div class="student-form-field"><label for="prindi-email">Email i prindit</label><input id="prindi-email" name="prindi_email" type="email" maxlength="254" required></div>
+                    <div class="student-form-field"><label for="prindi-telefoni">Numri i telefonit</label><input id="prindi-telefoni" name="prindi_telefoni" type="tel" maxlength="30" required></div>
+                    <div class="student-form-field"><label for="prindi-adresa">Adresa</label><input id="prindi-adresa" name="prindi_adresa" type="text" maxlength="200" required></div>
+                    <div class="student-form-field"><label for="prindi-qyteti">Qyteti</label><input id="prindi-qyteti" name="prindi_qyteti" type="text" maxlength="100" required></div>
+                    <div class="student-form-field full-width"><label for="prindi-lidhja">Lidhja familjare</label><select id="prindi-lidhja" name="prindi_lidhja" required><option value="">Zgjidhni</option><option value="babai">Babai</option><option value="nena">Nëna</option><option value="kujdestari">Kujdestari ligjor</option></select></div>
+                </div>
+            </fieldset>
 
             <p class="student-form-note">
                 Fjalëkalimi duhet të plotësojë kërkesat

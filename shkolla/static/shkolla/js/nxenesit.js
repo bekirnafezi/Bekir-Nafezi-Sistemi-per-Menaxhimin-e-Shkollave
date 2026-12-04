@@ -1092,7 +1092,7 @@ document.addEventListener("DOMContentLoaded", function () {
             "Duke regjistruar nxënësin...";
 
         try {
-            await apiRequest("/api/nxenesit/regjistro/", {
+            const rezultati = await apiRequest("/api/nxenesit/regjistro/", {
                 method: "POST",
                 headers: {
                     "Content-Type": "application/json"
@@ -1102,10 +1102,14 @@ document.addEventListener("DOMContentLoaded", function () {
                     mbiemri,
                     email,
                     fjalekalimi,
-                    klasa: Number(klasa)
+                    klasa: Number(klasa),
+                    prindi: Object.fromEntries(["emri", "mbiemri", "email", "telefoni", "adresa", "qyteti", "lidhja"].map(k => [k, studentForm.elements["prindi_" + k].value.trim()]))
                 })
             });
 
+            if (rezultati?.prindi?.fjalekalim_perkohshem) {
+                alert("Emaili i prindit: " + rezultati.prindi.email + "\nFjalëkalimi i përkohshëm: " + rezultati.prindi.fjalekalim_perkohshem + "\nJepjani prindit privatisht. Fjalëkalimi ndryshohet në hyrjen e parë.");
+            }
             studentForm.reset();
             studentModal.close();
 

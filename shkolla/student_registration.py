@@ -8,6 +8,7 @@ from rest_framework import status
 from .models import Klasa, Nxenesi, Perdorues
 from .permissions import EshteDrejtor
 from .serializers import NxenesiSerializer
+from .parent_registration import link_parent
 
 
 @api_view(["POST"])
@@ -77,6 +78,7 @@ def regjistro_nxenesin_api(request):
             status=status.HTTP_400_BAD_REQUEST
         )
 
+    parent_result = None
     try:
         with transaction.atomic():
             perdorues = Perdorues.objects.create_user(
@@ -91,7 +93,11 @@ def regjistro_nxenesin_api(request):
                 perdorues=perdorues,
                 klasa=klasa
             )
+            if "prindi" in request.data:
+                parent_result = link_parent(nxenesi, request.data["prindi"])
 
+    except ValidationError as error:
+        return Response({"gabim": error.messages}, status=400)
     except IntegrityError:
         return Response(
             {"gabim": "Regjistrimi nuk u realizua. Kontrolloni te dhenat."},
@@ -100,10 +106,14 @@ def regjistro_nxenesin_api(request):
 
     serializer = NxenesiSerializer(nxenesi)
 
-    return Response(
+    response = Response(
         {
             "mesazhi": "Nxenesi u regjistrua me sukses.",
-            "nxenesi": serializer.data
+            "nxenesi": serializer.data,
+            **({"prindi": parent_result} if parent_result else {})
         },
         status=status.HTTP_201_CREATED
     )
+    if parent_result:
+        response["Cache-Control"] = "no-store"
+    return response

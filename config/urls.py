@@ -353,3 +353,6 @@ urlpatterns += [
 
 from shkolla.student_photo_api import student_photo_api
 urlpatterns += [path("api/nxenesi/foto/", student_photo_api, name="student_photo_api")]
+
+from shkolla.parent_urls import urlpatterns as parent_urlpatterns
+urlpatterns += parent_urlpatterns

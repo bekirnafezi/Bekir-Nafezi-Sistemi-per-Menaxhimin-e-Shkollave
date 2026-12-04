@@ -37,6 +37,7 @@ class Perdorues(AbstractUser):
         ("drejtor", "Drejtor"),
         ("mesimdhenes", "Mesimdhenes"),
         ("nxenes", "Nxenes"),
+        ("prind", "Prind"),
     ]
 
     username = None
@@ -354,3 +355,5 @@ from .teacher_portal_models import KerkeseMesimdhenesi
 from .student_request_model import KerkesaNxenesit
 
 from .teacher_notice_model import NjoftimMesimdhenesi
+
+from .parent_models import Prindi, PrindiNxenesi, KerkesaPrindit

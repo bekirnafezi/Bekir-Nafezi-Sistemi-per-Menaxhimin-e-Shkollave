@@ -64,6 +64,8 @@ def secure_login_api(request):
     user = authenticate(request, email=email.strip(), password=password)
     if user is None:
         return problem("Emaili ose fjalekalimi nuk eshte i sakte.", 401)
+    if user.roli == "prind":
+        return problem("Per prinderit perdorni hyrjen e prindit.", 403)
     if role and user.roli != role:
         return problem("Kjo llogari nuk i perket rolit te zgjedhur.", 403)
     if user.roli == "mesimdhenes" and approved_teacher(user) is None:
