@@ -1,1 +1,83 @@
 body[data-parent-page] .parent-nav{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}body[data-parent-page] .parent-nav .portal-tab{white-space:normal;gap:4px;padding:8px 4px}body[data-parent-page] .parent-pencil{position:absolute;top:12px;right:12px;z-index:5;display:grid;place-items:center;width:35px;height:35px;border:1px solid #e9c66f99;border-radius:10px;color:#ffdc87;background:#ffffff13;font-size:20px}body[data-parent-page] #parent-avatar{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50%}body[data-parent-page] .parent-main{overflow:auto}body[data-parent-page] .parent-body{display:flex;flex-direction:column;gap:14px;min-width:0;flex:1}body[data-parent-page] .parent-body .surface{flex-shrink:0}body[data-parent-page] .parent-selector{display:flex;justify-content:flex-end;align-items:center;gap:10px;flex-wrap:wrap}body[data-parent-page] .parent-pad{padding:18px;overflow-wrap:anywhere}body[data-parent-page] .parent-table{overflow-x:auto;padding:14px 18px}body[data-parent-page] .parent-table table{width:100%;border-collapse:collapse;min-width:480px}body[data-parent-page] .parent-table th,body[data-parent-page] .parent-table td{text-align:left;padding:13px;border-bottom:1px solid #dce9f3}body[data-parent-page] .parent-table th{background:#dceefa;color:#0c3e70}body[data-parent-page] .parent-form{display:grid;gap:12px;padding:18px}body[data-parent-page] .parent-form label{display:grid;gap:5px;font-weight:650;color:#123a5e}body[data-parent-page] .parent-form input,body[data-parent-page] .parent-form select,body[data-parent-page] .parent-form textarea{width:100%;border:1px solid #e0cca0;border-radius:10px;padding:10px;background:#fffdf8;color:#133b65}body[data-parent-page] .parent-actions{display:flex;flex-wrap:wrap;gap:8px}body[data-parent-page] .parent-body .student-notice{margin:10px 18px}body[data-parent-page] .parent-body .student-notice p{overflow-wrap:anywhere}body[data-parent-page] .parent-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}body[data-parent-page="stafi"] .parent-nav,body[data-parent-page="menaxhimi"] .parent-nav{display:flex;flex-wrap:wrap}body[data-parent-page] .parent-success{background:#edf9ed;color:#276b37;border-color:#bce3c5}@media(max-width:1000px){body[data-parent-page] .parent-nav{display:flex;overflow-x:auto}body[data-parent-page] .parent-nav .portal-tab{white-space:nowrap;flex-shrink:0}body[data-parent-page] .parent-grid{grid-template-columns:1fr}}@media(max-width:710px){body[data-parent-page] .portal-top-right{gap:8px}body[data-parent-page] .parent-selector select{max-width:100%}}
+
+/* RT4: karta e profilit te prindit - footer i dukshem, pa prekur rolet e tjera. */
+@media (min-width: 981px) {
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile {
+        padding-top: clamp(12px, 2vh, 22px);
+        padding-bottom: 12px;
+        overflow-y: auto;
+        overflow-x: hidden;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile > :not(.portal-profile-top):not(.parent-pencil) {
+        flex-shrink: 0;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile .portrait-shell {
+        width: clamp(96px, 15vh, 150px);
+        height: clamp(96px, 15vh, 150px);
+        margin: 4px auto 10px;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile h2 {
+        margin: 4px 0 8px;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-role {
+        max-width: 100%;
+        overflow-wrap: anywhere;
+        padding: 7px 16px;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-subject { margin: 10px 0 7px; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-line { margin: 8px 0; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-contact { padding: 5px 4px; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-contact > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-foot {
+        margin-top: auto;
+        flex-shrink: 0;
+        gap: 2px;
+        padding: 8px 0 2px;
+        line-height: 1.3;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .profile-deco { line-height: 1; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile::after { height: 10%; bottom: -2%; }
+}
+
+/* RT4 V2: profili i prindit */
+.parent-profile-details { display: contents; }
+@media (min-width: 981px) {
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile {
+        display: flex; flex-direction: column; align-items: stretch;
+        padding: 14px 16px 12px; overflow: hidden;
+    }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile .parent-profile-details {
+        display: flex; flex: 1 1 0; min-height: 0; min-width: 0;
+        flex-direction: column; align-items: center;
+        overflow-y: auto; overflow-x: hidden; scrollbar-width: thin;
+        padding: 0 2px 4px;
+    }
+    body[data-parent-page] .parent-profile-details > * { flex-shrink: 0; max-width: 100%; }
+    body[data-parent-page] .parent-profile-details .portrait-shell {
+        width: clamp(90px, 16vh, 150px); height: clamp(90px, 16vh, 150px);
+        margin: 6px auto 8px;
+    }
+    body[data-parent-page] .parent-profile-details h2 { margin: 5px 0 8px; font-size: clamp(20px, 1.85vw, 29px); }
+    body[data-parent-page] .parent-profile-details .profile-role { padding: 7px 16px; overflow-wrap: anywhere; }
+    body[data-parent-page] .parent-profile-details .profile-subject { margin: 10px 0 6px; }
+    body[data-parent-page] .parent-profile-details .profile-line { margin: 9px 0; }
+    body[data-parent-page] .parent-profile-details .profile-contact { padding: 5px 2px; }
+    body[data-parent-page] .parent-profile-details .profile-contact > span:last-child { min-width: 0; overflow-wrap: anywhere; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile .profile-foot {
+        display: flex; flex: 0 0 auto; align-self: stretch; align-items: center;
+        justify-content: center; flex-direction: column; margin: 0;
+        min-height: 52px; padding: 5px 0 0; gap: 3px; line-height: 1.2;
+        color: #f6d37a; font-size: 11px; letter-spacing: 1px;
+        position: relative; z-index: 2;
+    }
+    body[data-parent-page] .profile-foot .profile-deco { font-size: 24px; line-height: 1; }
+    body[data-parent-page] .profile-foot > span:last-child { display: block; white-space: nowrap; font-weight: 700; }
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile::after { height: 64px; bottom: -8px; }
+}
+@media (max-width: 980px) {
+    body[data-parent-page]:not([data-parent-page="stafi"]):not([data-parent-page="menaxhimi"]) .portal-profile .profile-foot {
+        display: flex; grid-column: 1 / -1; justify-self: center;
+        flex-direction: row; align-items: center; gap: 7px; padding-top: 2px;
+    }
+    body[data-parent-page] .profile-foot .profile-deco { font-size: 18px; }
+}

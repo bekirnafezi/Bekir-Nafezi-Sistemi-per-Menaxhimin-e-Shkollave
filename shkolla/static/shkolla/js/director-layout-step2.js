@@ -36,7 +36,7 @@
 
     function signOut() {
         ['schoolControlToken', 'schoolControlRole', 'schoolControlEmail'].forEach(key => sessionStorage.removeItem(key));
-        window.location.assign('/login/?role=drejtor');
+        window.location.assign('/');
     }
 
     function buildOtherPage(app, sidebar, main, topbar, content) {

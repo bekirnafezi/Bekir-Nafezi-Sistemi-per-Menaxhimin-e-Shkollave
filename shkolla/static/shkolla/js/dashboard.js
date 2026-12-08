@@ -302,7 +302,7 @@ document.addEventListener("DOMContentLoaded", async function () {
 
     function logout() {
         clearSession();
-        window.location.replace("/login/");
+        window.location.replace("/");
     }
 
     logoutButton.addEventListener("click", logout);

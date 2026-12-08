@@ -58,7 +58,7 @@
         oldButton.replaceWith(button);
         button.addEventListener('click', function () {
             ['schoolControlToken', 'schoolControlRole', 'schoolControlEmail'].forEach(key => sessionStorage.removeItem(key));
-            window.location.assign('/drejtori/hyrje/');
+            window.location.assign('/');
         });
     }
 
