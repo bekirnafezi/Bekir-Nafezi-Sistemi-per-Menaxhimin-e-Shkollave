@@ -72,3 +72,21 @@ HSTS mbetet per verifikim dhe konfigurim.
 
 Versioni beta i School Control eshte publikuar
 dhe eshte i qasshem per demonstrim online.
+
+## Verifikimi i versionit beta - 08.12.2026
+
+HTTPS: HTTP 200 OK
+HTTP: HTTP 302 - Ridrejtim ne HTTPS
+
+Security headers:
+
+- X-Frame-Options: DENY
+- X-Content-Type-Options: nosniff
+- Referrer-Policy: same-origin
+- Cross-Origin-Opener-Policy: same-origin
+
+Te kater rolet jane testuar online nga studenti
+dhe funksionojne sipas rezultateve te raportuara.
+
+Projekti lokal dhe databaza lokale mbeten
+te paprekura.
