@@ -54,3 +54,5 @@ SECURE_HSTS_SECONDS = int(
 
 SECURE_HSTS_INCLUDE_SUBDOMAINS = False
 SECURE_HSTS_PRELOAD = False
+# Static files per production
+STATIC_ROOT = BASE_DIR / "staticfiles"
