@@ -81,3 +81,20 @@ e fjalekalimeve dhe autorizimet e testuara.
 
 Konfigurimi per deployment kerkon permiresime
 para publikimit te versionit beta.
+
+## 7. Permiresimet e konfigurimit
+
+U krijua config/settings_production.py per
+ndarjen e ambientit lokal nga production.
+
+Paralajmerimet para permiresimit: 6
+Paralajmerimet pas permiresimit: 1
+
+HSTS mbetet per aktivizim pas verifikimit
+te HTTPS ne serverin e deployment-it.
+
+Ritestimi: 29/29 PASS
+Koha: 56.916 sekonda.
+
+Konfigurimi lokal vazhdon te funksionoje
+pa ndryshime ne funksionalitetet ekzistuese.
