@@ -1,284 +1,216 @@
-
-# School Control
-
-## Sistemi për Menaxhimin e Shkollave Fillore
-
-School Control është një aplikacion web për menaxhimin digjital të shkollave fillore. Sistemi mundëson organizimin e të dhënave të shkollës dhe komunikimin ndërmjet drejtorit, mësimdhënësve dhe nxënësve.
+# School Control – Sistemi për Menaxhimin e Shkollave Fillore
 
 ## Informacionet e projektit
 
-- Studenti: Bekir Nafezi
-- Profesori: Prof. Ass. Dr. Endrit Fetahi
-- Universiteti: Universiteti "Ukshin Hoti" – Prizren
-- Lënda: Projekt – Praktikë Profesionale
-- Viti akademik: 2026/2027
-- Emri i projektit: School Control
+- **Studenti:** Bekir Nafezi
+- **Universiteti:** Universiteti "Ukshin Hoti" – Prizren
+- **Programi:** Dizajn Softuer Profesional
+- **Lënda:** Projekt – Praktikë Profesionale
+- **Profesori:** Prof. Ass. Dr. Endrit Fetahi
+- **Viti akademik:** 2026/2027
 
-## Teknologjitë e përdorura
+## Përshkrimi i projektit
 
-- Python
-- Django
-- Django REST Framework
-- SQLite
-- HTML
-- CSS
-- JavaScript
-- Pillow
-- Git dhe GitHub
-- Visual Studio Code
-- DB Browser for SQLite
+School Control është një sistem web për menaxhimin e shkollave fillore, i cili mundëson digjitalizimin e proceseve shkollore dhe komunikimin ndërmjet drejtorit, mësimdhënësve, nxënësve dhe prindërve.
 
-## Databaza dhe backend-i
+Qëllimi i sistemit është të lehtësojë administrimin e shkollës, menaxhimin e evidencës mësimore dhe komunikimin ndërmjet përdoruesve.
 
-Sistemi përdor databazën SQLite dhe përmban 14 modele:
+## Versioni online
 
-1. Perdorues
-2. Klasa
-3. Mesimdhenesi
-4. Nxenesi
-5. Lenda
-6. Angazhimi
-7. Nota
-8. Mungesa
-9. NdryshimEvidence
-10. Aktivitet
-11. Vendim
-12. KerkeseMesimdhenesi
-13. KerkesaNxenesit
-14. NjoftimMesimdhenesi
+**https://bnafezi.pythonanywhere.com**
 
-Janë realizuar API-të REST, relacionet ndërmjet modeleve, migrimet, validimi dhe filtrimi i të dhënave.
+Versioni beta është publikuar në platformën PythonAnywhere dhe është i qasshëm përmes HTTPS.
 
-## Rolet dhe funksionalitetet
+## Funksionalitetet kryesore
 
 ### Drejtori
 
-- Regjistrimi dhe identifikimi në sistem.
-- Menaxhimi i profilit.
-- Shfaqja e statistikave në panelin kryesor.
 - Menaxhimi i klasave.
-- Menaxhimi i nxënësve.
 - Menaxhimi i mësimdhënësve.
-- Menaxhimi i lëndëve.
-- Caktimi i angazhimeve dhe kujdestarëve.
-- Kontrollimi i notave dhe mungesave.
-- Menaxhimi i aktiviteteve.
-- Publikimi i vendimeve dhe njoftimeve.
-- Shqyrtimi i kërkesave të mësimdhënësve.
-- Shfaqja e raporteve dhe statistikave.
+- Menaxhimi i nxënësve dhe prindërve.
+- Menaxhimi i lëndëve dhe angazhimeve.
+- Kontrolli i notave dhe mungesave.
+- Menaxhimi i aktiviteteve dhe vendimeve.
+- Shqyrtimi i kërkesave.
+- Statistikat dhe raportet shkollore.
 
 ### Mësimdhënësi
 
-- Identifikimi dhe menaxhimi i profilit.
-- Shfaqja e klasave dhe lëndëve të caktuara.
-- Regjistrimi i notave për angazhimet përkatëse.
-- Menaxhimi i mungesave.
-- Menaxhimi i klasës kujdestare.
-- Pranimi i vendimeve nga drejtori.
-- Dërgimi i njoftimeve për nxënësit.
-- Dërgimi i kërkesave te drejtori.
-- Shqyrtimi i ankesave dhe kërkesave për leje nga nxënësit.
+- Shfaqja e klasave dhe lëndëve.
+- Regjistrimi i notave dhe mungesave.
+- Menaxhimi i evidencës sipas autorizimeve.
+- Dërgimi i njoftimeve.
+- Shqyrtimi i kërkesave të nxënësve.
+- Komunikimi me drejtorin dhe prindërit.
 
 ### Nxënësi
 
-- Identifikimi me emër, mbiemër, ID dhe fjalëkalim.
-- Shfaqja dhe ndryshimi i fotografisë së profilit.
-- Shfaqja e të dhënave të klasës dhe kujdestarit.
-- Shfaqja e notave sipas lëndëve.
-- Shfaqja e mesatares.
-- Shfaqja e mungesave dhe statuseve të tyre.
-- Pranimi i njoftimeve nga drejtori dhe mësimdhënësi.
-- Dërgimi i ankesave te kujdestari.
-- Dërgimi i kërkesave për leje.
-- Kontrollimi i statusit të kërkesave.
-- Sinjalizimi i njoftimeve dhe përgjigjeve të reja.
-- Largimi i njoftimeve nga pamja personale në shfletues, pa fshirjen e tyre nga databaza.
+- Shfaqja e klasës dhe kujdestarit.
+- Shfaqja e notave dhe mesatares.
+- Shfaqja e mungesave.
+- Shfaqja e aktiviteteve.
+- Pranimi i njoftimeve.
+- Dërgimi i kërkesave dhe ankesave.
+- Menaxhimi i fotografisë së profilit.
 
-## Autentikimi dhe siguria
+### Prindi
 
-- Autentikimi me token.
-- Ndarja e përdoruesve sipas roleve.
-- Kufizimi i qasjes sipas autorizimeve.
-- Validimi i të dhënave.
-- Mbrojtja e fjalëkalimeve.
-- Kontrollimi i fotografive gjatë ngarkimit.
-- Ruajtja e historikut të ndryshimeve të evidencës.
-- Përjashtimi i databazës, fotografive private dhe skedarëve sekretë nga Git.
+- Qasja në të dhënat e fëmijës.
+- Shfaqja e notave dhe mungesave.
+- Komunikimi me shkollën.
+- Dërgimi i kërkesave dhe ankesave.
+- Kërkesat për arsyetimin e mungesave.
+- Pranimi i përgjigjeve dhe njoftimeve.
+- Menaxhimi i profilit.
+- Qasja në të dhënat e disa fëmijëve të lidhur me llogarinë.
 
-## Dizajni dhe organizimi i frontend-it
+## Teknologjitë e përdorura
 
-Ndërfaqja grafike është zhvilluar me HTML, CSS dhe JavaScript.
+| Teknologjia | Përdorimi |
+|---|---|
+| Python | Gjuha programuese |
+| Django 5.2.18 | Backend |
+| Django REST Framework | REST API |
+| SQLite | Databaza |
+| HTML | Struktura e ndërfaqes |
+| CSS | Dizajni |
+| JavaScript | Ndërveprimi me përdoruesin |
+| Pillow | Përpunimi i fotografive |
+| Git dhe GitHub | Menaxhimi i versioneve |
+| PythonAnywhere | Deployment |
 
-Është përdorur një dizajn i përbashkët me ngjyrë të kaltër të errët dhe të artë.
+## Instalimi lokal
 
-Sistemi përmban:
+### 1. Klonimi i repository-t
 
-- Panele të veçanta për secilin rol.
-- Menu navigimi.
-- Formularë për regjistrim dhe ndryshim.
-- Tabela dhe statistika.
-- Dritare për shfaqjen e të dhënave.
-- Fotografitë e profileve.
-- Numërues për njoftimet e reja.
+```bash
+git clone https://github.com/bekirnafezi/Bekir-Nafezi-Sistemi-per-Menaxhimin-e-Shkollave.git
+cd Bekir-Nafezi-Sistemi-per-Menaxhimin-e-Shkollave
+```
 
-Skedarët HTML, CSS dhe JavaScript janë organizuar veçmas, duke mundësuar mirëmbajtjen dhe zhvillimin më të lehtë të ndërfaqes.
+### 2. Krijimi dhe aktivizimi i ambientit virtual në Windows
 
-## Integrimi i frontend-it me backend-in
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+```
 
-Frontend-i komunikon me backend-in përmes API-ve REST.
+### 3. Instalimi i bibliotekave
 
-Të dhënat e dërguara nga formularët kontrollohen në backend, përpunohen dhe ruhen në databazën SQLite.
+```powershell
+python -m pip install -r requirements.txt
+```
 
-Pas përpunimit të kërkesës, ndërfaqja përditësohet me të dhënat përkatëse.
+### 4. Konfigurimi privat
 
-### Rrjedha e regjistrimit të notës
+Krijo skedarin `.env` në folderin kryesor të projektit.
 
-1. Mësimdhënësi përzgjedh nxënësin dhe angazhimin.
-2. Plotëson formularin me notën përkatëse.
-3. Frontend-i dërgon kërkesën POST në API.
-4. Backend-i kontrollon validimin e të dhënave dhe autorizimin.
-5. Nota ruhet në databazën SQLite.
-6. Regjistrohet historiku i veprimit.
-7. API kthen përgjigjen HTTP 201 Created.
-8. Ndërfaqja përditësohet me notën e regjistruar.
-9. Nxënësi shikon notën dhe mesataren e përditësuar.
-10. Drejtori kontrollon notat dhe statistikat.
+Konfiguro variablat:
 
-Kjo rrjedhë është testuar dhe dokumentuar me fotografi reale në Raportin Teknik 3.
+```text
+DJANGO_SECRET_KEY=<celesi-privat>
+SCHOOL_DIRECTOR_SIGNUP_CODE=<kodi-privat>
+```
 
-## Gjendjet e ndërfaqes
+Përdor vlera të gjeneruara në mënyrë të sigurt. Kodi i regjistrimit të drejtorit duhet të ketë të paktën 20 karaktere.
 
-Gjatë zhvillimit janë trajtuar gjendjet:
+Skedari `.env` dhe çelësat privatë nuk duhet të publikohen në GitHub.
 
-- Loading State – gjatë ngarkimit të të dhënave.
-- Empty State – kur nuk ka të dhëna për shfaqje.
-- Error State – kur ndodh një gabim gjatë përpunimit të kërkesës.
-- Success State – kur një veprim përfundon me sukses.
+### 5. Migrimet e databazës
 
-Këto gjendje informojnë përdoruesin për rezultatin e veprimeve të tij.
+```powershell
+python manage.py migrate
+```
 
-## Analiza e kodit – Code Review
+### 6. Ekzekutimi i projektit
 
-Në Raportin Teknik 3 janë analizuar pjesët kryesore të kodit:
+```powershell
+python manage.py runserver
+```
 
-- models.py – struktura e modelit Nota.
-- serializers.py – validimi i notës dhe klasës së nxënësit.
-- evidenca_api.py – përpunimi i kërkesave dhe ruajtja e notave.
-- evidenca_permissions.py – kontrolli i autorizimeve.
-- evidenca_statistika.py – llogaritja e mesatareve dhe statistikave.
-
-## Instalimi i projektit
-
-Krijimi i mjedisit virtual:
-
-    python -m venv .venv
-
-Aktivizimi në Windows:
-
-    .\.venv\Scripts\Activate.ps1
-
-Instalimi i bibliotekave:
-
-    python -m pip install -r requirements.txt
-
-Konfiguroni variablat e nevojshme të mjedisit, përfshirë SECRET_KEY dhe kodin e sigurt të regjistrimit të drejtorit.
-
-Kodi i regjistrimit konfigurohet përmes variablës SCHOOL_DIRECTOR_SIGNUP_CODE.
-
-Zbatimi i migrimeve:
-
-    python manage.py migrate
-
-Kontrollimi i sistemit:
-
-    python manage.py check
-
-Nisja e serverit:
-
-    python manage.py runserver
-
-Sistemi hapet në adresën:
+Aplikacioni hapet në:
 
 http://127.0.0.1:8000/
 
 ## Testimi
 
-Gjatë zhvillimit janë realizuar testime manuale dhe automatike për:
+Për ekzekutimin e testeve automatike:
 
-- Autentikimin dhe autorizimin.
-- Operacionet CRUD.
-- Regjistrimin e përdoruesve.
-- Menaxhimin e klasave dhe lëndëve.
-- Regjistrimin e notave dhe mungesave.
-- Komunikimin ndërmjet roleve.
-- Dërgimin dhe pranimin e njoftimeve.
-- Kërkesat për leje dhe ankesat.
-- Ndryshimin e fotografive të profileve.
-- Navigimin ndërmjet faqeve.
+```powershell
+python manage.py test
+```
 
-Ekzekutimi i testeve automatike:
+Rezultatet gjatë Raportit Teknik 4:
 
-    python manage.py test
+| Lloji i testimit | Rezultati |
+|---|---|
+| Testet automatike | 29/29 PASS |
+| Testimi manual | 34/34 PASS |
+| Testimi i roleve online | 4/4 PASS |
+| Django system check | 0 probleme |
+| Verifikimi HTTPS | 200 OK |
+| Ridrejtimi HTTP në HTTPS | 302 |
 
-Kontrollimi i migrimeve:
+Testet përfshijnë autentikimin, validimin e të dhënave, autorizimet, notat, mungesat dhe modulin e prindit.
 
-    python manage.py makemigrations --check --dry-run
+## Siguria
 
-### Rezultatet e testimeve për Raportin Teknik 3
+- Ruajtja e fjalëkalimeve përmes hashing.
+- Autentikimi dhe autorizimi sipas roleve.
+- Validimi i të dhënave në backend.
+- Kufizimi i qasjes në të dhënat e nxënësve.
+- Mbrojtja e konfigurimeve private.
+- Mbrojtja e fotografive private të nxënësve dhe prindërve.
+- Konfigurim i veçantë për production.
+- Çaktivizimi i DEBUG në production.
+- Përdorimi i HTTPS.
 
-| Kontrolli | Rezultati |
-| --- | --- |
-| Testimet manuale | 21/21 me sukses |
-| Testimet automatike | 3/3 me sukses |
-| Django System Check | 0 probleme |
-| Kontrolli i migrimeve | Nuk ka ndryshime të pambuluara |
+## Deployment
 
-## Fazat e zhvillimit
+Sistemi është vendosur në PythonAnywhere duke përdorur Python 3.13, WSGI dhe një databazë të pavarur SQLite.
 
-### Faza 1 – Planifikimi dhe analiza
+Konfigurimi për production gjendet në:
 
-Përcaktimi i kërkesave, funksionaliteteve dhe arkitekturës së sistemit.
+`config/settings_production.py`
 
-### Faza 2 – Databaza, Backend dhe API
+Variablat e nevojshme për production:
 
-Krijimi i modeleve, relacioneve, migrimeve, autentikimit dhe API-ve.
+```text
+DJANGO_SECRET_KEY
+DJANGO_ALLOWED_HOSTS
+SCHOOL_DIRECTOR_SIGNUP_CODE
+DJANGO_HSTS_SECONDS
+```
 
-### Faza 3 – Frontend dhe integrimi
+Pas konfigurimit të variablave të ambientit:
 
-Zhvillimi i ndërfaqes grafike, krijimi i tri paneleve, integrimi me backend-in, testimi i funksionaliteteve, dokumentimi i rrjedhës dhe analiza e kodit.
+```bash
+python manage.py migrate --settings=config.settings_production
+python manage.py collectstatic --noinput --settings=config.settings_production
+python manage.py check --deploy --settings=config.settings_production
+```
 
-### Faza 4 – Versioni beta dhe përfundimi
+Serveri WSGI duhet të përdorë `config.settings_production`, ndërsa skedarët statikë duhet të shërbehen nga folderi `staticfiles`.
 
-Testimi më i plotë i sistemit, përmirësimi i sigurisë, korrigjimi i problemeve të mundshme dhe përgatitja për publikim.
+## Dokumentacioni
 
-## Dokumentacioni teknik
+Dokumentacioni teknik dhe evidencat e testimit gjenden në folderin `docs`.
 
-Dokumentacioni i projektit përmban:
+- Raportet teknike të projektit.
+- RT4_Testimi_Manual.md
+- RT4_Korrigjimi_Gabimeve.md
+- RT4_Siguria.md
+- RT4_Deployment.md
 
-- Raportin Teknik 1 – Planifikimi dhe analiza.
-- Raportin Teknik 2 – Databaza, backend-i dhe API-të.
-- Raportin Teknik 3 – Frontend-i dhe integrimi i sistemit.
+## Kufizimet aktuale
 
-Të tre raportet janë bashkuar në një dokument.
+- Versioni online përdor planin falas të PythonAnywhere.
+- Resurset e hostimit janë të kufizuara.
+- Konfigurimi HSTS mbetet për verifikim përfundimtar.
+- Në ambientin e serverit është evidentuar një konflikt ndërmjet MoviePy dhe Pillow, i cili nuk ka penguar testimin funksional të raportuar.
 
-[School Control – Raporti Teknik 1, 2 dhe 3](docs/School_Control_Raporti_Teknik.docx)
+## Gjendja e projektit
 
-## Versionimi i projektit
+Versioni beta është implementuar, testuar dhe publikuar online në kuadër të Raportit Teknik 4.
 
-Projekti është zhvilluar gradualisht dhe ndryshimet janë dokumentuar përmes commit-eve në GitHub.
-
-Repository:
-
-https://github.com/bekirnafezi/Bekir-Nafezi-Sistemi-per-Menaxhimin-e-Shkollave
-
-## Statusi i projektit
-
-Raporti Teknik 3 është përfunduar.
-
-Funksionalitetet kryesore të tri paneleve janë realizuar, frontend-i është integruar me backend-in dhe rrjedhat kryesore janë testuar.
-
-Projekti është i gatshëm për demonstrimin e funksionaliteteve të Raportit Teknik 3 dhe vazhdimin drejt fazës beta.
-
-## Qëllimi përfundimtar
-
-Qëllimi i School Control është të mundësojë menaxhimin më të organizuar të shkollave fillore dhe të lehtësojë komunikimin ndërmjet drejtorit, mësimdhënësve dhe nxënësve.
+**Zhvilluar nga Bekir Nafezi – 2026.**
